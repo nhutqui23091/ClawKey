@@ -1,45 +1,4 @@
-À không phải đâu 😅 — không phải chỉ có 1 đoạn.
-Có 2 khả năng khiến bạn thấy “chỉ được 1 đoạn”:
 
-⸻
-
-TRƯỜNG HỢP 1 (hay gặp nhất): GitHub Preview chỉ đang hiển thị 1 phần
-
-Khi bạn dán vào GitHub:
-	•	Tab Preview chỉ render một phần ở trên
-	•	Phần dưới phải kéo chuột xuống mới thấy
-	•	Hoặc GitHub chưa render xong
-
-👉 Cách đúng:
-	1.	Mở repo GitHub
-	2.	Bấm Add file → Create new file
-	3.	Đặt tên: README.md
-	4.	Dán TOÀN BỘ nội dung
-	5.	KHÔNG nhìn Preview vội
-	6.	Bấm Commit new file
-	7.	Mở lại trang repo → README sẽ hiện đầy đủ từ trên xuống
-
-⸻
-
-TRƯỜNG HỢP 2: Bạn chỉ copy một phần trong chat
-
-Do khung chat dài, bạn có thể:
-	•	Chỉ quét chuột 1 đoạn
-	•	Hoặc copy thiếu
-
-👉 Cách chắc ăn nhất:
-	•	Click 3 lần liên tiếp vào khối code (nó sẽ bôi đen toàn bộ)
-	•	Rồi Ctrl + C
-
-⸻
-
-ĐỂ CHẮC CHẮN – MÌNH GỬI LẠI README NGUYÊN KHỐI, KHÔNG THIẾU 1 DÒNG
-
-👉 Cách copy đúng:
-	•	Bấm chuột vào khung bên dưới
-	•	Ctrl + A
-	•	Ctrl + C
-	•	Dán vào README.md
 
 ⸻
 
