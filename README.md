@@ -124,4 +124,113 @@ Find:
 "deviceId": "..."
 ```
 
-Copy only the value inside the quotes
+Copy only the value inside the quotes. Do not edit the file.
+
+---
+
+## 6) Create Script to Generate `challenge.json`
+
+### 6.1 Create `clawkey-register.js`
+
+In PowerShell:
+
+```bash
+notepad $env:USERPROFILE\clawkey-register.js
+```
+
+Paste the following code:
+
+```javascript
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+
+const identity = JSON.parse(
+  fs.readFileSync(`${os.homedir()}/.openclaw/identity/device.json`, "utf8")
+);
+
+const message = `clawkey-register-${Date.now()}`;
+const privateKey = crypto.createPrivateKey(identity.privateKeyPem);
+const signature = crypto.sign(null, Buffer.from(message, "utf8"), privateKey);
+
+const publicKeyDer = crypto
+  .createPublicKey(identity.publicKeyPem)
+  .export({ type: "spki", format: "der" });
+
+const challenge = {
+  deviceId: identity.deviceId,
+  publicKey: publicKeyDer.toString("base64"),
+  message,
+  signature: signature.toString("base64"),
+  timestamp: Date.now(),
+};
+
+fs.writeFileSync(
+  `${os.homedir()}/challenge.json`,
+  JSON.stringify(challenge, null, 2)
+);
+
+console.log("challenge.json created");
+```
+
+Save the file and close Notepad.
+
+---
+
+## 7) Generate `challenge.json`
+
+In PowerShell:
+
+```bash
+node $env:USERPROFILE\clawkey-register.js
+```
+
+Open the file to confirm:
+
+```bash
+notepad $env:USERPROFILE\challenge.json
+```
+
+---
+
+## 8) Send `challenge.json` to ClawKey
+
+In PowerShell:
+
+```bash
+curl.exe -X POST "https://api.clawkey.ai/v1/agent/register/init" \
+  -H "Content-Type: application/json" \
+  --data-binary "@$env:USERPROFILE\challenge.json"
+```
+
+From the response, copy the value of `registrationUrl`.
+
+If the URL contains `\u0026`, replace it with `&`.
+
+---
+
+## 9) Perform the Palm Scan (VeryAI)
+
+1. Open Chrome or Edge.
+2. Paste the `registrationUrl` into the address bar.
+3. Allow camera access if prompted.
+4. Follow the on-screen instructions to scan your palm.
+5. Wait until the process completes.
+
+---
+
+## 10) Verify the Result
+
+Replace `<DEVICE_ID>` with your actual deviceId:
+
+```bash
+curl.exe -s "https://api.clawkey.ai/v1/agent/verify/device/<DEVICE_ID>"
+```
+
+If you see:
+
+```json
+{"registered":true,"verified":true}
+```
+
+the process is complete.
