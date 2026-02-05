@@ -1,135 +1,127 @@
+# ClawKey Setup Guide
 
-
-⸻
-
-
-<details>
-<summary><strong>📄 README.md (bấm mở ra để copy toàn bộ)</strong></summary>
-
-
-# OpenClaw AI Agent – Full Setup Guide (Telegram + OpenAI + ClawKey)
-
-Hướng dẫn từ đầu tới cuối để tạo một AI Agent chạy 24/7 bằng OpenClaw, chat qua Telegram, dùng OpenAI, và (tuỳ chọn) xác minh human ownership bằng ClawKey / VeryAI palm scan.
+This guide walks you through setting up ClawKey from scratch, including creating API keys, configuring Telegram, installing dependencies, and completing device verification.
 
 ---
 
-## Mục tiêu
-- AI Agent dùng OpenAI
-- Chat Telegram
-- (Tuỳ chọn) Verify bằng VeryAI
-- Chạy nền 24/7
+## 0) Get OpenAI API Key
+
+### 0.1 Sign in to OpenAI
+
+1. Open Chrome or Edge.
+2. Go to: [https://platform.openai.com](https://platform.openai.com)
+3. Sign in to your account.
+
+### 0.2 Create an API Key
+
+1. Open: [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+2. Click **Create new secret key**.
+3. Name it (example: `openclaw`).
+4. Click **Create**.
+5. Copy the key (format: `sk-...`).
+6. Paste it into Notepad and keep it safe.
 
 ---
 
-## A. Cài Node.js
-1. https://nodejs.org → tải LTS
-2. Cài đặt
-3. Kiểm tra:
-```powershell
+## 1) Get Telegram Bot Token (via BotFather)
+
+### 1.1 Create a New Bot
+
+1. Open Telegram.
+2. Search for **@BotFather**.
+3. Click **Start**.
+4. Type:
+
+```bash
+/newbot
+```
+
+5. Enter a bot name (any name).
+6. Enter a username that ends with `_bot` (example: `mypalm_test_bot`).
+
+### 1.2 Copy the Token
+
+BotFather will send:
+
+```
+Use this token to access the HTTP API:
+123456789:AAxxxxxxxxxxxxxxxx
+```
+
+Copy the entire token and store it safely.
+
+---
+
+## 2) Install Node.js (LTS)
+
+### 2.1 Download and Install
+
+1. Go to [https://nodejs.org](https://nodejs.org)
+2. Download the **LTS** version.
+3. Install it (Next → Install → Finish).
+
+### 2.2 Verify Installation
+
+Open PowerShell and run:
+
+```bash
 node -v
 npm -v
+```
 
-
-⸻
-
-B. Lấy API
-
-OpenAI
-	•	https://platform.openai.com/api-keys
-	•	Create key → copy sk-...
-
-Telegram
-	•	Telegram → @BotFather
-	•	/newbot
-	•	Copy Bot Token
-
-⸻
-
-C. Cài OpenClaw
-
-npm install -g openclaw@latest
-
-
-⸻
-
-D. Onboard (NHẬP API)
-
-openclaw onboard
-
-	•	Provider: OpenAI
-	•	API Key: dán sk-...
-	•	Platform: Telegram
-	•	Bot Token: dán token
-
-⸻
-
-E. Test
-
-openclaw status
-
-Telegram → nhắn hello
-
-⸻
-
-F. Identity
-
-OpenClaw tự tạo:
-
-~/.openclaw/identity/device.json
-
-
-⸻
-
-G. (Tuỳ chọn) ClawKey / VeryAI
-
-Tạo challenge
-
-node clawkey-register.js
-
-Register
-
-curl.exe -X POST https://api.clawkey.ai/v1/agent/register/init `
- -H "Content-Type: application/json" `
- --data-binary "@challenge.json"
-
-Mở registrationUrl → palm scan
-
-⸻
-
-H. Chạy nền
-
-openclaw daemon install
-openclaw daemon start
-
-
-⸻
-
-I. Gỡ sạch
-
-openclaw daemon uninstall
-npm uninstall -g openclaw
-Remove-Item -Recurse -Force "$env:USERPROFILE\.openclaw"
-
-
-⸻
-
-License
-
-MIT
-
-</details>
+You should see version numbers.
 
 ---
 
-## KẾT LUẬN
-- README **đầy đủ**, không thiếu
-- GitHub đôi khi **chưa render hết**
-- Cứ **Commit xong rồi xem lại** là thấy toàn bộ
+## 3) Install OpenClaw
 
-Nếu bạn muốn, mình có thể:
-- ✨ Chia README thành **Beginner / Advanced**
-- 🌍 Viết **bản tiếng Anh**
-- 🔐 Thêm **Security notes** cho public repo
-- 🚀 Tối ưu README để **người khác copy làm không lỗi**
+In PowerShell:
 
-Bạn muốn README theo hướng **public** hay **chỉ dùng cá nhân**?
+```bash
+npm install -g openclaw@latest
+```
+
+Verify installation:
+
+```bash
+openclaw --version
+```
+
+---
+
+## 4) Run OpenClaw Onboard
+
+> This is where you enter the API Key and Bot Token.
+
+### 4.1 Start the Wizard
+
+```bash
+openclaw onboard
+```
+
+### 4.2 Answer the Wizard Prompts
+
+* **AI Provider** → select `OpenAI`
+* **Auth method** → select `API Key`
+* Enter OpenAI API Key → paste your `sk-...` key
+* **Messaging platform** → select `Telegram`
+* Enter Telegram Bot Token → paste the token
+* Any remaining questions → choose Default / press Enter
+
+---
+
+## 5) Open `device.json` and Copy the `deviceId`
+
+In PowerShell:
+
+```bash
+notepad $env:USERPROFILE\.openclaw\identity\device.json
+```
+
+Find:
+
+```json
+"deviceId": "..."
+```
+
+Copy only the value inside the quotes
