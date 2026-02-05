@@ -1,6 +1,6 @@
-# ClawKey Setup Guide
+# ClawKey Setup Guide - VeryAI
 
-This guide walks you through setting up ClawKey from scratch, including creating API keys, configuring Telegram, installing dependencies, and completing device verification.
+This guide walks you through setting up ClawKey from scratch, including creating API keys, configuring Telegram, installing dependencies, and completing device verification through VeryAI.
 
 ---
 
